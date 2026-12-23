@@ -1,0 +1,13 @@
+sample,term,mentions,records,percent
+All hits,completeness,48,214,22.4299
+All hits,timeliness,35,214,16.3551
+All hits,feedback,17,214,7.9439
+All hits,mentorship,5,214,2.3364
+Issue year 2015–2024,completeness,47,210,22.3810
+Issue year 2015–2024,timeliness,33,210,15.7143
+Issue year 2015–2024,feedback,17,210,8.0952
+Issue year 2015–2024,mentorship,5,210,2.3810
+With abstract,completeness,48,213,22.5352
+With abstract,timeliness,35,213,16.4319
+With abstract,feedback,17,213,7.9812
+With abstract,mentorship,5,213,2.3474

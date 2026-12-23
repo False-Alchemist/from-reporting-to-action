@@ -4,6 +4,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from research.dashboard import display
 from reporting import classify, metrics
 
 DATA = Path(__file__).parent / "data"
@@ -16,8 +17,6 @@ def read(name):
         return list(csv.DictReader(file))
 
 
-papers = {p["pmid"]: p for p in read("evidence.csv")}
-reports = classify(read("synthetic_reports.csv"), AS_OF)
 st.html("""
 <style>
 .stMainBlockContainer{max-width:1150px;padding:3.6rem 2rem}
@@ -37,11 +36,17 @@ padding:18px 0;line-height:1.45;font-size:15px}
 .ref{display:block;text-decoration:none!important;font-size:14px;margin-bottom:4px}
 .ref:hover{text-decoration:underline!important}
 @media(max-width:680px){.stats{grid-template-columns:1fr 1fr}.flag{display:block}.flag>div{margin-bottom:10px}.stMainBlockContainer{padding:3rem 1rem}}
-</style>
-<div class="kicker">DHIS2-STYLE REPORTING &nbsp; / &nbsp; SYNTHETIC DEMO</div>
+</style>""")
+view = st.radio("Workspace", ["Research findings", "Synthetic reporting demo"], horizontal=True, label_visibility="collapsed")
+if view == "Research findings":
+    display()
+    st.stop()
+st.html("""<div class="kicker">DHIS2-STYLE REPORTING &nbsp; / &nbsp; SYNTHETIC DEMO</div>
 <div class="hero">From Reporting to Action</div>
 <div class="note">Fictional monthly reports as of 12 April 2025. This demo tracks submissions only and cannot measure intervention effects.</div>
 """)
+papers = {p["pmid"]: p for p in read("evidence.csv")}
+reports = classify(read("synthetic_reports.csv"), AS_OF)
 queue, library = st.tabs(["Reporting overview", "Published evidence"])
 with queue:
     left, right = st.columns([2, 1], vertical_alignment="bottom")
